@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="/static/css/resultados.css">
+	<title>AgroindustriaAI</title>
+</head>
+<body>
+
+	<!-- SIDEBAR -->
+	<section id="sidebar">
+		<a href="/templates/index.html" class="brand">
+            <span class=" icon">🥔</span> Agroindustria 
+		</a>
+
+		<ul class="side-menu">
+			<li class="divider" data-text="main">Main</li>
+
+			<!-- MODELOS -->
+			<li>
+				<a href="{{ url_for('inicio') }}" class="fixed-activate go-index">
+					<i class='bx bxs-cube icon'></i>
+					Modelos
+					<i class='bx bx-chevron-right icon-right'></i>
+				</a>
+				<ul class="side-dropdown">
+					<li><a href="#yolov5" class="model-link">Yolov5</a></li>
+					<li><a href="#yolov8" class="model-link">Yolov8</a></li>
+					<li><a href="#yolov11" class="model-link">Yolov11</a></li>
+				</ul>
+			</li>
+
+			<!-- CONTAR PAPAS -->
+			<li>
+				<a href="{{ url_for('count_papas') }}">
+					<i class='bx bxs-camera icon'></i>
+					Contar papas
+				</a>
+			</li>
+
+			<!-- RESULTADOS -->
+			<li>
+				<a href="{{ url_for('resultados') }}">
+					<i class='bx bxs-report icon'></i>
+					Resultados
+				</a>
+			</li>
+		</ul>
+	</section>
+	<!-- SIDEBAR -->
+
+	<!-- CONTENT -->
+	<section id="content">
+
+		<!-- NAVBAR -->
+		<nav>
+			<i class='bx bx-menu toggle-sidebar'></i>
+
+			<i class="bx"><h1 class="title">Resultados</h1></i>
+
+
+
+
+		</nav>
+		<!-- NAVBAR -->
+
+
+        <main class="results-main">
+        
+        	<!-- FILTROS -->
+        	<section class="results-filters">
+        		<div class="filters-left">
+        			<input type="date" id="filterDate">
+                
+        			<select id="filterModel">
+        				<option value="">Todos los modelos</option>
+        				<option value="YOLOv5">YOLOv5</option>
+        				<option value="YOLOv8">YOLOv8</option>
+        				<option value="YOLOv11">YOLOv11</option>
+        			</select>
+        		</div>
+            
+        		<button class="btn-download-all">
+        			Descargar historial
+        		</button>
+        	</section>
+        
+        	<!-- LISTA -->
+        	<section class="results-list" id="resultsList">
+            </section>
+        
+        </main>
+
+
+	</section>
+	<!-- CONTENT -->
+
+	<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+	<script src="/static/js/script.js"></script>
+    <script src="/static/js/resultados.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="/static/css/style.css">
+	<title>AgroindustriaAI</title>
+</head>
+<body>
+
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <span class=" icon">🥔</span> Agroindustria 
+        </a>
+
+        <ul class="side-menu">
+            <li class="divider" data-text="main">Main</li>
+            <li>
+                <a href="{{ url_for('inicio') }}" class="active fixed-activate">
+                    <i class='bx bxs-cube icon'></i>
+                    Modelos
+                    <i class='bx bx-chevron-right icon-right'></i>
+                </a>
+                <ul class="side-dropdown">
+                    <li><a href="#yolov5" class="model-link">Yolov5</a></li>
+                    <li><a href="#yolov8" class="model-link">Yolov8</a></li>
+                    <li><a href="#yolov11" class="model-link">Yolov11</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="{{ url_for('count_papas') }}">
+                    <i class='bx bxs-camera icon'></i>
+                    Contar papas
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('resultados') }}">
+                    <i class='bx bxs-report icon'></i>
+                    Resultados
+                </a>
+            </li>
+        </ul>
+    </section>
+    <section id="content">
+
+        <nav>
+            <i class='bx bx-menu toggle-sidebar'></i>
+            <i class="bx"><h1 class="title">Modelos</h1></i>
+        </nav>
+        <main id="yolov5" class="model-section">
+            <h1 class="title">Yolov5</h1>
+
+            <div class="info-data">
+                <div class="card">
+                    YOLOv5 es un modelo de detección de objetos en tiempo real desarrollado por Ultralytics, reconocido por su rapidez y facilidad de uso. Basado en PyTorch, combina eficiencia y precisión, permitiendo detectar múltiples objetos en imágenes y videos con buen rendimiento incluso en dispositivos con recursos limitados. Es ampliamente utilizado en aplicaciones industriales, vigilancia y robótica debido a su flexibilidad y capacidad de entrenamiento con datasets personalizados.
+                </div>
+                <div class="card">
+					YOLOv5 se centra en eficiencia y facilidad de uso. Su arquitectura modular permite entrenar modelos rápidamente con datasets personalizados, soporta distintas resoluciones y tamaños de modelos (small, medium, large) para equilibrar velocidad y precisión. Es ligero y puede ejecutarse en GPUs y CPUs convencionales, lo que lo hace ideal para prototipos y sistemas embebidos.              
+                </div>
+                <div class="card chart">
+                    <img src="/static/models/yolov5/confusion_matrix.png" alt="" class="img">
+                </div>
+                <div class="card chart">
+                    <img src="/static/models/yolov5/BoxF1_curve.png" alt="" class="img">
+                </div>
+            </div>
+
+            <div class="data">
+                
+
+                <div class="content-data">
+                    <div class="head">
+                        <h3>Imagen de prueba</h3>
+                        <div class="toggle-container">
+                            <input type="radio" name="media-type-v5" id="img-toggle-v5" value="image" checked>
+                            <label for="img-toggle-v5" class="toggle-btn">Imagen</label>
+                            
+                            <input type="radio" name="media-type-v5" id="vid-toggle-v5" value="video">
+                            <label for="vid-toggle-v5" class="toggle-btn">Video</label>
+                        </div>
+                    </div>
+                    
+                    <div class="image-container preview-container"></div>
+                    <input type="file" class="media-upload" hidden> 
+                    
+                    <button class="btn-predict">Probar</button>
+                </div>
+
+                <div class="content-data">
+                    <div class="head">
+                        <h3>Predicción</h3>
+                    </div>
+                    <div class="image-container prediction">
+                        <img src="" alt="Predicción">
+                        
+                    </div>
+                </div>
+            </div>
+        </main>
+        <main id="yolov8" class="model-section">
+            <h1 class="title">Yolov8</h1>
+
+            <div class="info-data">
+                <div class="card">YOLOv8 es la evolución de YOLOv5, incorporando mejoras en velocidad de inferencia y capacidad de entrenamiento con datasets propios. Su arquitectura optimizada permite detectar objetos con mayor precisión y rapidez, especialmente en escenarios complejos, como entornos con iluminación variable o múltiples objetos pequeños. Además, ofrece soporte nativo para despliegue en aplicaciones embebidas y sistemas de análisis en la nube.</div>
+                <div class="card">YOLOv8 introduce optimizaciones en la inferencia y mejoras en la robustez del modelo. Su arquitectura refinada reduce el tiempo de procesamiento y aumenta la precisión en la detección de objetos pequeños y densos. Además, incorpora herramientas de entrenamiento más amigables, compatibilidad nativa con PyTorch y soporte para despliegue en sistemas embebidos o en la nube.</div>
+                <div class="card chart">
+                    <img src="/static/models/yolov8/confusion_matrix.png" alt="" class="img">
+                </div>
+                <div class="card chart">
+                    <img src="/static/models/yolov8/BoxF1_curve.png" alt="" class="img">
+                </div>
+            </div>
+
+            <div class="data">
+
+                <div class="content-data">
+                    <div class="chat-box chart">
+                        <img src="/static/models/yolov8/results.png" alt="" class="img">
+                    </div>
+                </div>
+
+                <div class="content-data">
+                    <div class="head">
+                        <h3>Imagen de prueba</h3>
+                        <div class="toggle-container">
+                            <input type="radio" name="media-type-v8" id="img-toggle-v8" value="image" checked>
+                            <label for="img-toggle-v8" class="toggle-btn">Imagen</label>
+                            
+                            <input type="radio" name="media-type-v8" id="vid-toggle-v8" value="video">
+                            <label for="vid-toggle-v8" class="toggle-btn">Video</label>
+                        </div>
+                    </div>
+                    
+                    <div class="image-container preview-container"></div>
+                    <input type="file" class="media-upload" hidden> 
+                    
+                    <button class="btn-predict">Probar</button>
+                </div>
+
+                <div class="content-data">
+                    <div class="head">
+                        <h3>Predicción</h3>
+                    </div>
+                    <div class="image-container prediction">
+                        <img src="" alt="Predicción"> 
+                        
+                    </div>
+                </div>
+            </div>
+        </main>
+        <main id="yolov11" class="model-section">
+            <h1 class="title">Yolov11</h1>
+
+            <div class="info-data">
+                <div class="card">YOLOv11 representa la generación más avanzada de la familia YOLO, integrando redes más profundas y técnicas de atención que mejoran la detección de objetos pequeños y complejos. Está diseñado para ofrecer máxima precisión y robustez en distintos entornos, manteniendo velocidad de procesamiento adecuada para tiempo real. Su capacidad para adaptarse a diferentes resoluciones y escenarios lo hace ideal para soluciones avanzadas de visión computacional, desde cámaras inteligentes hasta análisis industrial.</div>
+                <div class="card">YOLOv11 destaca por integrar técnicas de atención y redes más profundas, mejorando la capacidad de detectar objetos complejos o en escenarios con poca visibilidad. Aumenta la precisión sin sacrificar significativamente la velocidad, y permite escalabilidad para aplicaciones avanzadas, como análisis industrial, vigilancia inteligente o vehículos autónomos.</div>
+                <div class="card chart">
+                    <img src="/static/models/yolov11/confusion_matrix.png" alt="" class="img">
+                </div>
+                <div class="card chart">
+                    <img src="/static/models/yolov11/BoxF1_curve.png" alt="" class="img">
+                </div>
+            </div>
+
+            <div class="data">
+                <div class="content-data">
+                    <div class="chat-box chart">
+                        <img src="/static/models/yolov11/results.png" alt="" class="img">
+                    </div>
+                </div>
+
+                <div class="content-data">
+                    <div class="head">
+                        <h3>Imagen de prueba</h3>
+                        <div class="toggle-container">
+                            <input type="radio" name="media-type-v11" id="img-toggle-v11" value="image" checked>
+                            <label for="img-toggle-v11" class="toggle-btn">Imagen</label>
+                            
+                            <input type="radio" name="media-type-v11" id="vid-toggle-v11" value="video">
+                            <label for="vid-toggle-v11" class="toggle-btn">Video</label>
+                        </div>
+                    </div>
+                    
+                    <div class="image-container preview-container"></div>
+                    <input type="file" class="media-upload" hidden> 
+                    
+                    <button class="btn-predict">Probar</button>
+                </div>
+
+                <div class="content-data">
+                    <div class="head">
+                        <h3>Predicción</h3>
+                    </div>
+                    <div class="image-container prediction">
+                        <img src="" alt="Predicción"> 
+                       
+                    </div>
+                </div>
+            </div>
+        </main>
+        </section>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

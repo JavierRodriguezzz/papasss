@@ -1,0 +1,12 @@
+Flask==3.1.2
+opencv-python==4.12.0.88
+ultralytics==8.3.252
+torch==2.9.1
+torchvision==0.24.1
+numpy==2.2.6
+matplotlib==3.10.8
+pillow==12.1.0
+polars==1.37.0
+requests==2.32.5
+PyYAML==6.0.3
+scipy==1.15.3

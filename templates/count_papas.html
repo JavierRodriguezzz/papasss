@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="/static/css/count_papas.css">
+	<title>AgroindustriaAI</title>
+</head>
+<body>
+
+	<!-- SIDEBAR -->
+	<section id="sidebar">
+		<a href="#" class="brand">
+            <span class=" icon">🥔</span> Agroindustria 
+		</a>
+
+		<ul class="side-menu">
+			<li class="divider" data-text="main">Main</li>
+
+			<!-- MODELOS -->
+			<li>
+				<a href="{{ url_for('inicio') }}" class="fixed-activate go-index">
+					<i class='bx bxs-cube icon'></i>
+					Modelos
+					<i class='bx bx-chevron-right icon-right'></i>
+				</a>
+				<ul class="side-dropdown">
+					<li><a href="#yolov5" class="model-link">Yolov5</a></li>
+					<li><a href="#yolov8" class="model-link">Yolov8</a></li>
+					<li><a href="#yolov11" class="model-link">Yolov11</a></li>
+				</ul>
+			</li>
+
+			<!-- CONTAR PAPAS -->
+			<li>
+				<a href="{{ url_for('count_papas') }}">
+					<i class='bx bxs-camera icon'></i>
+					Contar papas
+				</a>
+			</li>
+
+			<!-- RESULTADOS -->
+			<li>
+				<a href="{{ url_for('resultados') }}">
+					<i class='bx bxs-report icon'></i>
+					Resultados
+				</a>
+			</li>
+		</ul>
+	</section>
+	<!-- SIDEBAR -->
+
+	<!-- CONTENT -->
+	<section id="content">
+
+		<!-- NAVBAR -->
+		<nav>
+			<i class='bx bx-menu toggle-sidebar'></i>
+
+			<i class="bx"><h1 class="title">Predicciones</h1></i>
+
+
+
+
+		</nav>
+		<!-- NAVBAR -->
+		<main >
+
+            <div class="data test-model">
+            
+				<!-- PANEL IZQUIERDO -->
+				<div class="content-data panel-left">
+				
+				    <!-- SUBIR ARCHIVO (80%) -->
+				    <div class="panel-main upload-box">
+				        <span class="upload-text">Subir archivo</span>
+				        <span class="result-placeholder"></span> <!-- AQUÍ SE PONE LA PREVIEW -->
+				        <input type="file" id="fileInput" style="display: none;" accept="image/*,video/*">
+				    </div>
+				
+				    <!-- CONTROLES (20%) -->
+				    <div class="panel-controls">
+						<form id="uploadForm" method="POST" action="{{ url_for('activate_model') }}" enctype="multipart/form-data">
+    						<button type="submit" class="btn-run">Ejecutar</button>
+						</form>
+				        <select class="model-select">
+				            <option value="yolov5">YOLOv5</option>
+				            <option value="yolov8">YOLOv8</option>
+				            <option value="yolov11">YOLOv11</option>
+				        </select>
+				    </div>
+				
+				</div>
+            
+            	<!-- PANEL DERECHO -->
+            	<div class="content-data panel-right">
+                
+            		<!-- RESULTADO IMAGEN (80%) -->
+            		<div class="panel-main result-image">
+
+            			<span class="result-placeholder">Resultado</span>
+
+						<div class="loading-overlay">
+					    <div class="spinner"></div>
+					    	<span>Procesando video…</span>
+						</div>
+
+            		</div>
+                
+            		<!-- RESULTADO CONTADOR (20%) -->
+            		<div class="panel-result">
+            			<span class="result-label">Papas detectadas</span>
+            			<span class="result-value"> {{ count }}</span>
+            		</div>
+                
+            	</div>
+            
+            </div>
+                
+		</main>
+
+	</section>
+	<!-- CONTENT -->
+
+	<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="/static/js/count_papas.js"></script>
+	<script src="/static/js/script.js"></script>
+</body>
+</html>

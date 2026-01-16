@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.git/
+static/home/videos/*
+static/uploads/imgs/*
