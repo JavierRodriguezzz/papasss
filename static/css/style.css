@@ -782,3 +782,106 @@ input[type="radio"]:checked + .toggle-btn {
 }#media-upload {
     display: none !important;
 }
+/* --- ESTILOS PARA LOS LOGOS DE LA EMPRESA --- */
+/* --- ESTILOS DE LOGOS PREMIUM --- */
+
+.company-logos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Alinea a la derecha */
+    gap: 15px;                 /* Espacio entre elementos */
+    margin-left: auto;         /* Empuja todo hacia la derecha */
+    padding-right: 10px;
+    height: 100%;              /* Asegura que use la altura del nav */
+}
+
+/* Estilo de las imágenes */
+.logo-img {
+    height: 48px;              /* Más grandes (casi llenan el nav de 64px) */
+    width: auto;               /* Mantiene proporción */
+    object-fit: contain;
+    cursor: pointer;
+    
+    /* Efectos visuales */
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1)); /* Sombra suave */
+    transition: transform 0.3s ease, filter 0.3s ease; /* Animación suave */
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.logo-img:hover {
+    transform: scale(1.1); /* Crecen un 10% */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); /* La sombra crece */
+}
+
+/* Línea divisoria entre logos */
+.logo-divider {
+    width: 1px;
+    height: 30px;
+    background-color: #d1d5db; /* Color gris suave */
+    margin: 0 5px;             /* Espacio extra alrededor de la línea */
+}
+
+/* Ajuste para pantallas pequeñas (Móvil) */
+@media screen and (max-width: 576px) {
+    .logo-img {
+        height: 32px; /* Un poco más chicos en celular */
+    }
+    .company-logos {
+        gap: 8px;
+    }
+}
+/* Ajuste general del NAV para que quepan los logos */
+nav {
+    background: var(--light);
+    height: 110px; /* Aumentamos el tamaño de la barra */
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    grid-gap: 28px;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Sombra sutil para elegancia */
+}
+nav .title {
+    font-size: 32px; /* Un poco más grande para equilibrar el tamaño de los logos */
+    font-weight: 700;
+    white-space: nowrap;
+}
+/* Contenedor Banner de Logos */
+.banner-institucional {
+    display: flex;
+    align-items: center;
+    gap: 35px;         /* Más espacio entre logos para que no se amontonen */
+    margin-left: auto;
+    height: 100%;      /* Ocupa el alto del nav */
+}
+
+.banner-institucional img {
+    height: 85px;      /* Tamaño grande y vistoso */
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08)); /* Les da profundidad */
+}
+
+/* Efecto al pasar el mouse */
+.banner-institucional img:hover {
+    transform: scale(1.08); /* Crece ligeramente */
+}
+
+/* Responsivo: En celulares ocultamos algunos logos o los hacemos más pequeños */
+@media screen and (max-width: 992px) {
+    .banner-institucional img {
+        height: 35px;
+        gap: 10px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    /* En pantallas muy pequeñas, dejamos solo los 2 principales para no saturar */
+    .banner-institucional img:nth-child(n+3) {
+        display: none;
+    }
+}

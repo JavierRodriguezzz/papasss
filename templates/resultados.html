@@ -11,7 +11,7 @@
 
 	<!-- SIDEBAR -->
 	<section id="sidebar">
-		<a href="/templates/index.html" class="brand">
+		<a href="{{ url_for('inicio') }}" class="brand">
             <span class=" icon">🥔</span> Agroindustria 
 		</a>
 
@@ -55,15 +55,19 @@
 	<section id="content">
 
 		<!-- NAVBAR -->
-		<nav>
-			<i class='bx bx-menu toggle-sidebar'></i>
+		 <nav>
+                <div class="nav-left">
+                    <i class='bx bx-menu toggle-sidebar'></i>
+                    <h1 class="title">Modelos</h1>
+                </div>
 
-			<i class="bx"><h1 class="title">Resultados</h1></i>
-
-
-
-
-		</nav>
+                <div class="banner-institucional">
+                    <img src="{{ url_for('static', filename='logo1.png') }}" alt="Logo 1">
+                    <img src="{{ url_for('static', filename='logo2.png') }}" alt="Logo 2">
+                    <img src="{{ url_for('static', filename='logo3.png') }}" alt="Logo 3">
+                    <img src="{{ url_for('static', filename='logo4.png') }}" alt="Logo 4">
+                </div>
+            </nav>
 		<!-- NAVBAR -->
 
 
